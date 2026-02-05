@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:;">
+    <title>HoloInteract Debug Mode</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./node_modules/three/build/three.module.js",
+                "three/addons/": "./node_modules/three/examples/jsm/",
+                "lil-gui": "./node_modules/three/examples/jsm/libs/lil-gui.module.min.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Debug mode: Direct 3D view with GUI (no video idle) -->
+    <script src="renderer_debug.js" type="module"></script>
+</body>
+
+</html>

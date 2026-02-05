@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:;">
+    <title>HoloInteract Viewer</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        /* Video container for idle state */
+        #idle-video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #idle-video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        #idle-video-container.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 3D canvas container */
+        #three-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #three-container.visible {
+            opacity: 1;
+        }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./node_modules/three/build/three.module.js",
+                "three/addons/": "./node_modules/three/examples/jsm/",
+                "lil-gui": "./node_modules/three/examples/jsm/libs/lil-gui.module.min.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Video for idle state -->
+    <div id="idle-video-container">
+        <video id="idle-video" autoplay loop muted playsinline>
+            <source src="3d models/Videos/idle_video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- 3D canvas will be inserted here -->
+    <div id="three-container"></div>
+
+    <script src="renderer.js" type="module"></script>
+
+
+</body>
+
+</html>

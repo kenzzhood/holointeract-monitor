@@ -1,0 +1,19 @@
+{
+    "name": "holointeract-viewer",
+    "version": "1.0.0",
+    "description": "3D Viewer for HoloInteract",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "lil-gui": "^0.21.0",
+        "three": "^0.160.0"
+    },
+    "devDependencies": {
+        "electron": "^28.0.0"
+    }
+}
